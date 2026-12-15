@@ -39,7 +39,6 @@
     <a href="#code">Code</a>
     <a href="#talks">Talks</a>
     <a href="#teaching">Teaching</a>
-    <a href="experience.html">CV</a>
   </div>
 </nav>
 
@@ -226,6 +225,29 @@
     <div class="card-list">
 
       <div class="card reveal">
+        <div class="card-body">
+          <h3>Large anomalous Hall effect in α-MnTe thin films grown on SrF₂(111)</h3>
+          <p>Sara Bey, Shelby S. Fields, Nicholas G. Combs, … <strong>Liam Schmidt</strong>, … Badih A. Assaf</p>
+          <div class="card-meta"><em>Physical Review B</em>, 114, 194403 · Oct 2026</div>
+          <div class="card-links">
+            <a href="https://doi.org/10.1103/4hdt-17r9" target="_blank" rel="noopener">DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <h3>The origin of the observed Raman peaks in α-MnTe</h3>
+          <p>Nurul Azam, Syed Mohammad Shahed, <strong>Liam T. Schmidt</strong>, … Swastik Kar</p>
+          <div class="card-meta"><em>arXiv preprint</em> arXiv:2609.19467 · Sep 2026</div>
+          <div class="card-links">
+            <a href="https://arxiv.org/pdf/2609.19467" target="_blank" rel="noopener">PDF</a>
+            <a href="https://arxiv.org/abs/2609.19467" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
         <div class="card-img-wrap">
           <img src="images/publications/mnte-ahe-2026.jpg" alt="MnTe AHE" class="card-img">
         </div>
@@ -261,7 +283,7 @@
         <div class="card-body">
           <h3>Design of a Physical Electronic Dice System for Pseudorandom Number Generation</h3>
           <p>Dillon O'Malley, Amani Murray-Lompo, Dorothy Milam, <strong>Liam Schmidt</strong>, Don Heiman, Haridas Kumarakuru</p>
-          <div class="card-meta"><em>Proc. ASEE Annual Conference</em>, North Carolina · Jun 2026</div>
+          <div class="card-meta"><em>Proc. ASEE Northeast Section Conference</em>, Manchester, NH · Mar 2026</div>
         </div>
       </div>
 
@@ -272,7 +294,7 @@
         <div class="card-body">
           <h3>Building an Arduino-Based 'Lights Out' Logic Puzzle: Integrating Digital Logic and Arcade-Inspired Interaction</h3>
           <p>Isabella Hsia, Ryan Eggleston, <strong>Liam Schmidt</strong>, Don Heiman, Haridas Kumarakuru</p>
-          <div class="card-meta"><em>Proc. ASEE Annual Conference</em>, North Carolina · Jun 2026</div>
+          <div class="card-meta"><em>Proc. ASEE Northeast Section Conference</em>, Manchester, NH · Mar 2026</div>
         </div>
       </div>
 
@@ -283,7 +305,7 @@
         <div class="card-body">
           <h3>A Modular Electronic Locking System Utilizing Hexadecimal Input and Logic-Based Verification</h3>
           <p>Victor Li, Ryan Slezak, <strong>Liam Schmidt</strong>, Don Heiman, Haridas Kumarakuru</p>
-          <div class="card-meta"><em>Proc. ASEE Annual Conference</em>, North Carolina · Jun 2026</div>
+          <div class="card-meta"><em>Proc. ASEE Northeast Section Conference</em>, Manchester, NH · Mar 2026</div>
         </div>
       </div>
 
@@ -297,7 +319,7 @@
 <section id="code">
   <div class="container">
     <div class="section-title reveal">Code &amp; Software</div>
-    <div class="section-subtitle reveal">Research codes and machine-learning projects, all on <a href="https://github.com/liamlts" target="_blank" rel="noopener">GitHub</a>.</div>
+    <div class="section-subtitle reveal">Research codes, machine-learning projects, and teaching tools, all on <a href="https://github.com/liamlts" target="_blank" rel="noopener">GitHub</a>.</div>
 
     <div class="card-grid">
 
@@ -367,16 +389,50 @@
 
       <div class="card reveal reveal-delay-1">
         <div class="card-body">
-          <h3><a href="https://github.com/liamlts/eonet-cascades" target="_blank" rel="noopener">eonet-cascades</a></h3>
-          <p>A spatio-temporal point-process benchmark for natural-hazard event cascades: parametric, neural, and transformer Hawkes models under a shared likelihood and evaluation harness.</p>
+          <h3><a href="https://github.com/liamlts/sprott-chaos-circuit" target="_blank" rel="noopener">sprott-chaos-circuit</a></h3>
+          <p>Sprott's diode jerk circuit built on a breadboard: a build guide, 13 oscilloscope runs, and a chaos analysis against a model with nothing fitted. It matches the model to about 3% with the diode freshly seated.</p>
           <div class="card-tags">
-            <span>Point Process</span>
-            <span>Deep Learning</span>
-            <span>Hawkes</span>
-            <span>Spatio-temporal</span>
+            <span>Chaos</span>
+            <span>Nonlinear Dynamics</span>
+            <span>Electronics</span>
+            <span>Lyapunov Exponents</span>
           </div>
           <div class="card-links">
-            <a href="https://github.com/liamlts/eonet-cascades" target="_blank" rel="noopener">GitHub →</a>
+            <a href="https://github.com/liamlts/sprott-chaos-circuit" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-2">
+        <div class="card-body">
+          <h3><a href="https://liamlts.github.io/virtual-lab/" target="_blank" rel="noopener">virtual-lab</a></h3>
+          <p>A breadboard bench in the browser for the PHYS 2371/2372 electronics labs: wire parts to a power supply, multimeters, a function generator and an oscilloscope, with ngspice running locally in the page.</p>
+          <div class="card-tags">
+            <span>Teaching</span>
+            <span>Circuit Simulation</span>
+            <span>ngspice</span>
+            <span>JavaScript</span>
+          </div>
+          <div class="card-links">
+            <a href="https://liamlts.github.io/virtual-lab/" target="_blank" rel="noopener">Try it →</a>
+            <a href="https://github.com/liamlts/virtual-lab" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-3">
+        <div class="card-body">
+          <h3><a href="https://liamlts.github.io/eit-scan-kit/" target="_blank" rel="noopener">eit-scan-kit</a></h3>
+          <p>Electrical impedance tomography of a 100 mm gel tank with eight electrodes, an oscilloscope and an Arduino relay: a scan window, setup check, and a browser practice mode with nothing to install.</p>
+          <div class="card-tags">
+            <span>Tomography</span>
+            <span>Arduino</span>
+            <span>Instrumentation</span>
+            <span>Teaching</span>
+          </div>
+          <div class="card-links">
+            <a href="https://liamlts.github.io/eit-scan-kit/" target="_blank" rel="noopener">Try it →</a>
+            <a href="https://github.com/liamlts/eit-scan-kit" target="_blank" rel="noopener">GitHub →</a>
           </div>
         </div>
       </div>
@@ -396,13 +452,18 @@
     <div class="card-list">
 
       <div class="card reveal">
-        <div class="card-img-wrap">
-          <img src="images/events/mnte-aps-2025.jpg" alt="MnTe APS" class="card-img">
-        </div>
         <div class="card-body">
-          <h3>Strain-tunable altermagnetic α-MnTe thin films</h3>
-          <p><strong>Liam Schmidt</strong>, Sara Bey, Alberto de la Torre Durran, Badih Assaf</p>
-          <div class="card-meta">APS March Meeting 2025 · Anaheim, CA</div>
+          <h3>Strain Evolution of Spin and Orbital Excitations in Altermagnetic α-MnTe</h3>
+          <p><strong>Liam T. Schmidt</strong></p>
+          <div class="card-meta">2026 MRS Fall Meeting · Boston, MA · Talk QT01.05.05 · Dec 2026</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <h3>Spin and Orbital Excitations of Altermagnetic α-MnTe Thin Films Probed by Resonant X-ray Scattering and Spectroscopy</h3>
+          <p><strong>Liam T. Schmidt</strong></p>
+          <div class="card-meta">NU Cross-College Magnetics Conference · Talk · Dec 2026</div>
         </div>
       </div>
 
@@ -414,28 +475,6 @@
           <h3>RIXS Studies of Cr-Based Magnets</h3>
           <p><strong>Liam T. Schmidt</strong></p>
           <div class="card-meta">NU Cross-College Magnetics Center Workshop · Invited Talk · Oct 2025</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-img-wrap">
-          <img src="images/events/alfe2b2-aps-2025.jpg" alt="AlFe2B2 APS" class="card-img">
-        </div>
-        <div class="card-body">
-          <h3>Spectroscopic Investigation of Earth Abundant Magnetocaloric AlFe₂B₂ Single Crystals</h3>
-          <p>David Andersen, Edward Mercer, <strong>Liam Schmidt</strong>, … Alberto de la Torre Durran</p>
-          <div class="card-meta">APS March Meeting 2025 · Anaheim, CA</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-img-wrap">
-          <img src="images/events/nickelate-aps-2025.jpg" alt="Nickelate APS" class="card-img">
-        </div>
-        <div class="card-body">
-          <h3>Spectroscopy-guided simulations of the metal-insulator transition in RENiO₃</h3>
-          <p>Edward Mercer, Carlos Galdino, <strong>Liam Schmidt</strong>, … Alberto de la Torre Durran</p>
-          <div class="card-meta">APS March Meeting 2025 · Anaheim, CA</div>
         </div>
       </div>
 
@@ -457,22 +496,6 @@
         <div class="card-body">
           <h3>Resonant x-ray studies of altermagnetic α-MnTe thin films</h3>
           <p><strong>Liam T. Schmidt</strong>, Edward Mercer, Rikkie Joris, … Alberto de la Torre</p>
-          <div class="card-meta">SMT 2025 · Mar 2025</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-body">
-          <h3>Ultrafast engineering of the magnetic Hamiltonian in frustrated magnets</h3>
-          <p>Alberto de la Torre, Edward Mercer, <strong>Liam Schmidt</strong>, … Jan-Christoph Deinert</p>
-          <div class="card-meta">SMT 2025 · Mar 2025</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-body">
-          <h3>X-ray spectroscopy study of the quantum spin liquid candidate, TbInO₃</h3>
-          <p>Edward Mercer, Johanna Nordlander, … <strong>Liam T. Schmidt</strong>, … Alberto de la Torre</p>
           <div class="card-meta">SMT 2025 · Mar 2025</div>
         </div>
       </div>
@@ -513,7 +536,7 @@
         </div>
         <div class="card-body">
           <h3>Electronics Laboratory</h3>
-          <p>Mentored 12 undergraduate students through hands-on electronics projects, leading to co-authored publications at ASEE and FYEE 2026.</p>
+          <p>Mentored 7 undergraduate students through hands-on electronics projects, leading to co-authored publications at ASEE 2026.</p>
           <div class="card-meta">Fall 2025</div>
         </div>
       </div>
@@ -576,7 +599,7 @@
       <a href="https://github.com/liamlts" target="_blank">GitHub</a>
       <a href="https://scholar.google.com/citations?user=bRe3ABIAAAAJ" target="_blank">Scholar</a>
       <a href="https://condensedmattercorner.wordpress.com/" target="_blank">Blog</a>
-      <a href="uploads/resume.pdf">Resume</a>
+      <a href="mailto:schmidt.lia@northeastern.edu?subject=CV%20request">CV on request</a>
     </div>
     <p>&copy; 2026 Liam T. Schmidt · Hand-built with HTML, CSS &amp; JS</p>
   </div>
@@ -637,10 +660,10 @@
     zoomControl: true
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 19
+  // Esri dark-gray canvas: no API key needed (CARTO basemaps now return an "API key required" placeholder)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 16
   }).addTo(map);
 
   var facilities = [

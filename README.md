@@ -11,19 +11,17 @@ Live at **https://liamlts.github.io/**.
 A hand-built static site — plain HTML, CSS, and vanilla JavaScript, no framework
 or build step. The only external dependencies are loaded from CDNs at runtime
 (Google Fonts, [Leaflet](https://leafletjs.com/) for the facilities map, and
-CARTO basemap tiles).
+Esri dark-gray basemap tiles).
 
 ## Structure
 
 ```
 site/                  # everything that gets published
 ├── index.html         # single-page bio, research, publications, talks, teaching
-├── experience.html    # CV / experience page
 ├── projects/          # research-area detail pages
 ├── css/style.css      # all styling
 ├── images/            # photos, project/publication/event thumbnails
 ├── media/             # avatar
-├── uploads/resume.pdf
 ├── robots.txt
 └── 404.html
 .github/workflows/deploy.yml   # GitHub Pages deployment
