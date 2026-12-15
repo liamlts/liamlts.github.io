@@ -98,6 +98,28 @@ THUMBS = [
         (0.0, 0.0, 1.0, 1.0),
         PAD,
     ),
+    # ASEE-NE 2026 student papers: photos of each build, full-bleed
+    (
+        "images/publications/asee-dice-2026.jpg",
+        f"{HOME}/Teaching/PHYS2371-Electronics/05-student-projects/ASEE-2026_Electronic-Dice-PRNG_FINAL.pdf",
+        4,
+        (0.125, 0.515, 0.875, 0.780),
+        None,
+    ),
+    (
+        "images/publications/asee-lights-out-2026.jpg",
+        f"{HOME}/Teaching/PHYS2371-Electronics/05-student-projects/ASEE-2026_Lights-Out-Logic-Puzzle_FINAL.pdf",
+        5,
+        (0.143, 0.181, 0.463, 0.499),
+        None,
+    ),
+    (
+        "images/publications/asee-lock-2026.jpg",
+        f"{HOME}/Teaching/PHYS2371-Electronics/05-student-projects/ASEE-2026_Hexadecimal-Lock_FINAL.pdf",
+        3,
+        (0.592, 0.115, 0.864, 0.321),
+        None,
+    ),
 ]
 
 
