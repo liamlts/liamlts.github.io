@@ -227,7 +227,7 @@ def icons():
     icon = Image.new("RGB", (180, 180), DARK)
     d = ImageDraw.Draw(icon)
     d.rounded_rectangle((0, 0, 179, 179), radius=36, fill=CARD)
-    d.text((90, 92), "LS", font=font(92, 1), fill=CYAN, anchor="mm")
+    d.text((90, 91), "LTS", font=font(70, 1), fill=CYAN, anchor="mm")
     icon.save(os.path.join(SITE, "apple-touch-icon.png"), optimize=True)
     print("media/og-card.jpg, apple-touch-icon.png")
 
