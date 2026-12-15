@@ -21,11 +21,22 @@ site/                  # everything that gets published
 ├── projects/          # research-area detail pages
 ├── css/style.css      # all styling
 ├── images/            # photos, project/publication/event thumbnails
-├── media/             # avatar
+├── media/             # avatar, og-card.jpg (link-preview image)
+├── favicon.svg, apple-touch-icon.png
 ├── robots.txt
 └── 404.html
+scripts/thumbs.py      # makes card thumbnails, shrinks images, draws icons (not published)
+scripts/sources/       # original figures the script re-frames (not published)
 .github/workflows/deploy.yml   # GitHub Pages deployment
 ```
+
+## Thumbnails
+
+Card images are 880×550 JPEGs (16:10) with the whole figure visible. To add one,
+put a new entry in `THUMBS` at the top of `scripts/thumbs.py` (output path, source
+image / PDF page / `deck.pptx::ppt/media/imageN.png`, crop box as fractions) and run
+`python3 scripts/thumbs.py <word-in-output-name>`. `--shrink` downsizes any oversized
+image, and `--icons` redraws the link-preview card and tab icon.
 
 ## Deployment
 
