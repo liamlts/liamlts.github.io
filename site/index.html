@@ -237,7 +237,6 @@
     <div class="section-subtitle reveal">Facilities I've worked at.</div>
 
     <div id="facility-map" class="reveal"></div>
-    <ul id="facility-list" class="facility-list reveal" aria-label="Beamlines"></ul>
   </div>
 </section>
 
@@ -768,32 +767,26 @@
     });
   }
 
+  // Mouse users get the popup on hover; touch screens open it with a tap
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   facilities.forEach(function(f) {
     var marker = L.marker([f.lat, f.lng], { icon: makeDotIcon(f.isHome) }).addTo(map);
+    // desc is "beamlines · what I measured"; show the beamlines on their own line
+    var parts = f.desc.split(' · ');
+    var lines = parts.length > 1 ? parts.shift() : '';
     marker.bindPopup(
       '<div class="facility-popup-name">' + f.name + '</div>' +
       '<div class="facility-popup-loc">' + f.loc + '</div>' +
-      '<div class="facility-popup-desc">' + f.desc + '</div>'
+      (lines ? '<div class="facility-popup-lines">' + lines + '</div>' : '') +
+      '<div class="facility-popup-desc">' + parts.join(' · ') + '</div>',
+      { autoPan: !canHover, closeButton: !canHover }
     );
-  });
-
-  // Beamlines as text under the map, built from the same entries as the markers
-  var list = document.getElementById('facility-list');
-  facilities.forEach(function(f) {
-    if (f.isHome) return;
-    var parts = f.desc.split(' · ');
-    var li = document.createElement('li');
-    var name = document.createElement('span');
-    name.className = 'facility-list-name';
-    name.textContent = f.name;
-    li.appendChild(name);
-    if (parts.length > 1) {
-      var lines = document.createElement('span');
-      lines.className = 'facility-list-lines';
-      lines.textContent = parts[0].replace(/^Beamline /, '');
-      li.appendChild(lines);
+    if (canHover) {
+      marker.on('mouseover', function() { this.openPopup(); });
+      marker.on('mouseout', function() { this.closePopup(); });
+      marker.off('click');
     }
-    list.appendChild(li);
   });
 
   // Without dragging, phones start zoomed out far enough to show every facility
