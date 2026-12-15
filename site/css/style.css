@@ -262,7 +262,7 @@ section { padding: 5rem 0; position: relative; }
 .leaflet-popup-close-button { color: var(--fg-dim) !important; }
 .facility-popup-name { color: var(--cyan); font-weight: 700; font-size: 15px; margin-bottom: 2px; }
 .facility-popup-loc { color: var(--fg-dim); font-size: 12px; margin-bottom: 6px; }
-.facility-popup-lines { color: var(--cyan-bright); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.facility-popup-lines { color: var(--cyan-bright); font-size: 13px; font-weight: 600; }
 .facility-popup-desc { color: var(--fg-muted); font-size: 13px; line-height: 1.5; }
 
 /* ── Timeline (CV) ──────────────────────────────────────────── */
