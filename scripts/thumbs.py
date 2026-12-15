@@ -120,6 +120,22 @@ THUMBS = [
         (0.592, 0.115, 0.864, 0.321),
         None,
     ),
+    # Teaching: Electronics Lab shows another student build (LED breadboard from the lock paper)
+    (
+        "images/teaching/electronics-lab.jpg",
+        f"{HOME}/Teaching/PHYS2371-Electronics/05-student-projects/ASEE-2026_Hexadecimal-Lock_FINAL.pdf",
+        5,
+        (0.523, 0.566, 0.846, 0.745),
+        None,
+    ),
+    # Teaching: Physics for Life Sciences gets a lens ray diagram (drawn by fig_lens.py)
+    (
+        "images/teaching/physics-life-sci.jpg",
+        f"{SOURCES}/life-sci-lens.png",
+        None,
+        (0.0, 0.0, 1.0, 1.0),
+        PAD,
+    ),
 ]
 
 
