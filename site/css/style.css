@@ -12,7 +12,7 @@
   --bg-card-alt: #141414;
   --fg:          #f0f0f0;
   --fg-muted:    #a1a1aa;
-  --fg-dim:      #71717a;
+  --fg-dim:      #8a8a93;  /* 5.1:1 on --bg-card, meets WCAG AA for small text */
   --cyan:        #22d3ee;
   --cyan-bright: #67e8f9;
   --cyan-dim:    rgba(34, 211, 238, 0.10);
@@ -67,7 +67,7 @@ h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 }
 .section-label::before { content: ''; width: 24px; height: 2px; background: var(--cyan); border-radius: 1px; }
 
-.section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.35rem; }
+.section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.7; margin-bottom: 0.35rem; }
 .section-subtitle { color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 2.5rem; max-width: 600px; }
 
 /* ── Layout ────────────────────────────────────────────────── */
@@ -312,6 +312,11 @@ section { padding: 5rem 0; position: relative; }
   transition: all 0.25s var(--ease);
 }
 .back-link:hover { color: var(--cyan); background: var(--cyan-dim); }
+.detail-related { max-width: 720px; margin-top: 2.5rem; }
+.detail-related h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.9rem; }
+.detail-related ul { list-style: none; }
+.detail-related li { padding: 0.7rem 0; border-top: 1px solid var(--border); font-size: 0.92rem; line-height: 1.5; }
+.detail-related .meta { display: block; color: var(--fg-dim); font-size: 0.8rem; margin-top: 0.2rem; }
 
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width: 900px) {
