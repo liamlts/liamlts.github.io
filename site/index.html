@@ -237,6 +237,7 @@
     <div class="section-subtitle reveal">Facilities I've worked at.</div>
 
     <div id="facility-map" class="reveal"></div>
+    <ul id="facility-list" class="facility-list reveal" aria-label="Beamlines"></ul>
   </div>
 </section>
 
@@ -743,7 +744,7 @@
   var facilities = [
     { name: 'Northeastern University', loc: 'Boston, MA', lat: 42.3398, lng: -71.0892, desc: 'Home — DeLTA Lab, Quantum Matter and Sensing Institute', isHome: true },
     { name: 'NSLS-II', loc: 'Brookhaven National Lab, NY', lat: 40.8706, lng: -72.8686, desc: '2-ID, SIX · RIXS on altermagnets, vdW magnets, nickelates, frustrated magnets' },
-    { name: 'Advanced Photon Source', loc: 'Argonne National Lab, IL', lat: 41.7082, lng: -87.9771, desc: 'Sector 27 · tr-RIXS on Kitaev spin liquids' },
+    { name: 'Advanced Photon Source', loc: 'Argonne National Lab, IL', lat: 41.7082, lng: -87.9771, desc: 'Sector 27, 6-ID-B · tr-RIXS on Kitaev spin liquids; X-ray diffraction on 1T-TaS2 under uniaxial strain' },
     { name: 'Advanced Light Source', loc: 'LBNL, Berkeley, CA', lat: 37.8755, lng: -122.2477, desc: 'Beamline 4.0.2 · XMCD on altermagnetic thin films' },
     { name: 'CHESS', loc: 'Cornell University, NY', lat: 42.4534, lng: -76.4735, desc: 'PIPOXS, QM2 · XRD on quantum materials' },
     { name: 'Canadian Light Source', loc: 'Saskatoon, Canada', lat: 52.1332, lng: -106.6319, desc: 'BXDS · X-ray diffraction' },
@@ -774,6 +775,25 @@
       '<div class="facility-popup-loc">' + f.loc + '</div>' +
       '<div class="facility-popup-desc">' + f.desc + '</div>'
     );
+  });
+
+  // Beamlines as text under the map, built from the same entries as the markers
+  var list = document.getElementById('facility-list');
+  facilities.forEach(function(f) {
+    if (f.isHome) return;
+    var parts = f.desc.split(' · ');
+    var li = document.createElement('li');
+    var name = document.createElement('span');
+    name.className = 'facility-list-name';
+    name.textContent = f.name;
+    li.appendChild(name);
+    if (parts.length > 1) {
+      var lines = document.createElement('span');
+      lines.className = 'facility-list-lines';
+      lines.textContent = parts[0].replace(/^Beamline /, '');
+      li.appendChild(lines);
+    }
+    list.appendChild(li);
   });
 
   // Without dragging, phones start zoomed out far enough to show every facility
