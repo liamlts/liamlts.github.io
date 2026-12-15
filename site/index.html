@@ -724,11 +724,9 @@
   // On phones one finger scrolls the page, not the map; pinch, double-tap and +/- still zoom
   var isPhone = L.Browser.mobile;
   var map = L.map('facility-map', {
-    center: [40, -20],
-    zoom: 3,
     minZoom: isPhone ? 1 : 2,
     maxZoom: 8,
-    zoomSnap: isPhone ? 0.25 : 1,
+    zoomSnap: 0.25,
     scrollWheelZoom: false,
     dragging: !isPhone,
     zoomControl: true
@@ -741,18 +739,18 @@
   }).addTo(map);
 
   var facilities = [
-    { name: 'Northeastern University', loc: 'Boston, MA', lat: 42.3398, lng: -71.0892, desc: 'Home — DeLTA Lab, Quantum Matter and Sensing Institute', isHome: true },
-    { name: 'NSLS-II', loc: 'Brookhaven National Lab, NY', lat: 40.8706, lng: -72.8686, desc: '2-ID, SIX · RIXS on altermagnets, vdW magnets, nickelates, frustrated magnets' },
-    { name: 'Advanced Photon Source', loc: 'Argonne National Lab, IL', lat: 41.7082, lng: -87.9771, desc: 'Sector 27, 6-ID-B · tr-RIXS on Kitaev spin liquids; X-ray diffraction on 1T-TaS2 under uniaxial strain' },
-    { name: 'Advanced Light Source', loc: 'LBNL, Berkeley, CA', lat: 37.8755, lng: -122.2477, desc: 'Beamline 4.0.2 · XMCD on altermagnetic thin films' },
-    { name: 'CHESS', loc: 'Cornell University, NY', lat: 42.4534, lng: -76.4735, desc: 'PIPOXS, QM2 · XRD on quantum materials' },
-    { name: 'Canadian Light Source', loc: 'Saskatoon, Canada', lat: 52.1332, lng: -106.6319, desc: 'BXDS · X-ray diffraction' },
-    { name: 'ESRF', loc: 'Grenoble, France', lat: 45.2088, lng: 5.6946, desc: 'ID32 · High-resolution RIXS on altermagnets and vdW magnets' },
-    { name: 'Diamond Light Source', loc: 'Oxfordshire, UK', lat: 51.5733, lng: -1.3175, desc: 'I21, I10 · RIXS and XMCD on MnTe, CrSb, Cr-based vdW magnets' },
-    { name: 'SOLEIL', loc: 'Saint-Aubin, France', lat: 48.7114, lng: 2.1489, desc: 'DEIMOS, SEXTANTS · XMCD and RIXS on altermagnetic and vdW systems' },
-    { name: 'MAX IV', loc: 'Lund, Sweden', lat: 55.7293, lng: 13.2519, desc: 'VERITAS · Soft X-ray RIXS on magnetic thin films' },
-    { name: 'Elettra / TeraFERMI', loc: 'Trieste, Italy', lat: 45.6543, lng: 13.8484, desc: 'TeraFERMI FEL · Time-resolved THz absorption spectroscopy' },
-    { name: 'TELBE', loc: 'HZDR, Dresden, Germany', lat: 51.0643, lng: 13.7597, desc: 'THz pump-probe and Higgs spectroscopy on superconductors' }
+    { name: 'Northeastern University', loc: 'Boston, MA', lat: 42.3398, lng: -71.0892, note: 'Home — DeLTA Lab, Quantum Matter and Sensing Institute', isHome: true },
+    { name: 'NSLS-II', loc: 'Brookhaven National Lab, NY', lat: 40.8706, lng: -72.8686, lines: '2-ID, SIX' },
+    { name: 'Advanced Photon Source', loc: 'Argonne National Lab, IL', lat: 41.7082, lng: -87.9771, lines: 'Sector 27, 6-ID-B' },
+    { name: 'Advanced Light Source', loc: 'LBNL, Berkeley, CA', lat: 37.8755, lng: -122.2477, lines: 'Beamline 4.0.2' },
+    { name: 'CHESS', loc: 'Cornell University, NY', lat: 42.4534, lng: -76.4735, lines: 'PIPOXS, QM2' },
+    { name: 'Canadian Light Source', loc: 'Saskatoon, Canada', lat: 52.1332, lng: -106.6319, lines: 'BXDS' },
+    { name: 'ESRF', loc: 'Grenoble, France', lat: 45.2088, lng: 5.6946, lines: 'ID32' },
+    { name: 'Diamond Light Source', loc: 'Oxfordshire, UK', lat: 51.5733, lng: -1.3175, lines: 'I21, I10' },
+    { name: 'SOLEIL', loc: 'Saint-Aubin, France', lat: 48.7114, lng: 2.1489, lines: 'DEIMOS, SEXTANTS' },
+    { name: 'MAX IV', loc: 'Lund, Sweden', lat: 55.7293, lng: 13.2519, lines: 'VERITAS' },
+    { name: 'Elettra / TeraFERMI', loc: 'Trieste, Italy', lat: 45.6543, lng: 13.8484, lines: 'TeraFERMI FEL' },
+    { name: 'TELBE', loc: 'HZDR, Dresden, Germany', lat: 51.0643, lng: 13.7597 }
   ];
 
   function makeDotIcon(isHome) {
@@ -772,14 +770,11 @@
 
   facilities.forEach(function(f) {
     var marker = L.marker([f.lat, f.lng], { icon: makeDotIcon(f.isHome) }).addTo(map);
-    // desc is "beamlines · what I measured"; show the beamlines on their own line
-    var parts = f.desc.split(' · ');
-    var lines = parts.length > 1 ? parts.shift() : '';
     marker.bindPopup(
       '<div class="facility-popup-name">' + f.name + '</div>' +
       '<div class="facility-popup-loc">' + f.loc + '</div>' +
-      (lines ? '<div class="facility-popup-lines">' + lines + '</div>' : '') +
-      '<div class="facility-popup-desc">' + parts.join(' · ') + '</div>',
+      (f.lines ? '<div class="facility-popup-lines">' + f.lines + '</div>' : '') +
+      (f.note ? '<div class="facility-popup-desc">' + f.note + '</div>' : ''),
       { autoPan: !canHover, closeButton: !canHover }
     );
     if (canHover) {
@@ -789,10 +784,9 @@
     }
   });
 
-  // Without dragging, phones start zoomed out far enough to show every facility
-  if (isPhone) {
-    map.fitBounds(facilities.map(function(f) { return [f.lat, f.lng]; }), { padding: [24, 24] });
-  }
+  // Open on a view that shows every facility; with hover popups (no auto-pan), leave room above the dots
+  map.fitBounds(facilities.map(function(f) { return [f.lat, f.lng]; }),
+    canHover ? { paddingTopLeft: [110, 110], paddingBottomRight: [110, 30] } : { padding: [24, 24] });
 })();
 </script>
 
