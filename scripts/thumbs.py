@@ -66,6 +66,14 @@ THUMBS = [
         (0.36, 0.125, 0.64, 0.318),
         PAD,
     ),
+    # APS New England Section Fall 2025 talk: AHE vs field-cooling direction (slide 7)
+    (
+        "images/events/mnte-aps-nes-2025.jpg",
+        f"{HOME}/Research/MnTe/_unsorted/Schmidt_APS_NES_Nov25.pdf",
+        6,
+        (0.04, 0.41, 0.31, 0.88),
+        PAD,
+    ),
     # IEEE ATC-ATG 2024 talk: Cr L-edge XAS of CuCrP2S6 / AgCrP2S6
     (
         "images/events/cr-ieee-2024.jpg",
