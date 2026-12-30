@@ -1,8 +1,8 @@
 # liamlts.github.io
 
 Personal academic website of **Liam T. Schmidt** — PhD candidate in condensed
-matter physics at Northeastern University (DeLTA Lab, Quantum Matter and Sensing
-Institute).
+matter physics at Northeastern University (DeLTA Lab, Quantum Materials and
+Sensing Institute).
 
 Live at **https://liamlts.github.io/**.
 
